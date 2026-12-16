@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 40th Birthday Soirée · 9 January 2027 · Abuja</title>
+  <meta name="description" content="Private 40th birthday dinner & soirée at Chickenandmore, No. 26 Ndjamena Crescent, Wuse II, Abuja. Confirm your attendance and curate your dinner menu.">
+
+  <!-- Luxury Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Frosted Editorial Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="40th Birthday Soirée Home">
+        <span class="brand-crest" aria-hidden="true">40</span>
+        <span class="brand-text">
+          <span class="brand-monogram" id="header-monogram">XL · 40TH</span>
+          <span class="brand-sub">9 Jan 2027 · Abuja</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#story">Portraits</a>
+        <a href="#itinerary">Itinerary</a>
+        <a href="#menus">Menus</a>
+        <a href="#venue">Venue &amp; QR</a>
+        <a href="#guests">Guest List</a>
+        <a href="#wishes">Wishes</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#rsvp" class="btn btn-primary btn-sm">Confirm Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            40th Birthday Celebration · Wuse II, Abuja
+          </p>
+          <div class="milestone-seal" aria-label="Celebrating 40 Years">
+            <span class="milestone-num">40</span>
+            <span class="milestone-copy">Forty Years of Grace · Est. 1987</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">
+            The 40th <br><em>Birthday Soirée</em>
+          </h1>
+          <p class="hero-lead" id="hero-welcome">
+            Join family and close friends as we gather in Abuja to toast forty remarkable years of grace, brotherhood, and joy. Kindly confirm your attendance and curate your personal dinner plate below.
+          </p>
+
+          <!-- Key Event Ribbon -->
+          <dl class="hero-facts" aria-label="Event highlights">
+            <div class="fact-item">
+              <dt>Date &amp; Time</dt>
+              <dd>9 Jan 2027 · 5:00 PM</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Venue</dt>
+              <dd>Chickenandmore, Wuse II</dd>
+            </div>
+            <div class="fact-item">
+              <dt>RSVP Deadline</dt>
+              <dd>15 December 2026</dd>
+            </div>
+          </dl>
+
+          <!-- Live Countdown -->
+          <div class="countdown-block" aria-labelledby="countdown-label">
+            <p class="countdown-label" id="countdown-label">Counting down to 5:00 PM · 9 January 2027</p>
+            <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-days">--</span>
+                <span class="countdown-unit">Days</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-hours">--</span>
+                <span class="countdown-unit">Hours</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-minutes">--</span>
+                <span class="countdown-unit">Minutes</span>
+              </div>
+              <div class="countdown-sep" aria-hidden="true">:</div>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-seconds">--</span>
+                <span class="countdown-unit">Seconds</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#rsvp" class="btn btn-primary btn-lg">Confirm Attendance &amp; Menu</a>
+            <a href="#menus" class="btn btn-outline btn-lg">Explore the Feast</a>
+          </div>
+        </div>
+
+        <!-- Framed Editorial Portrait + Interactive Bitmoji Switcher -->
+        <div class="hero-visual">
+          <div class="portrait-stage">
+            <div class="portrait-arch">
+              <img
+                id="hero-main-portrait"
+                src="./assets/celebrant-editorial.jpg"
+                alt="Painterly luxury editorial portrait illustration of the birthday celebrant in a dark velvet dinner jacket with a champagne pocket square"
+                width="900"
+                height="1200"
+                fetchpriority="high"
+              >
+            </div>
+
+            <!-- Floating 3D Bitmoji Medallion -->
+            <button
+              type="button"
+              class="bitmoji-medallion"
+              id="bitmoji-quick-toggle"
+              aria-label="Switch portrait view to 3D Birthday Bitmoji"
+              title="Tap to view the 3D Birthday Bitmoji"
+            >
+              <img
+                src="./assets/celebrant-bitmoji.jpg"
+                alt="3D Bitmoji avatar of the celebrant holding a ruby Chapman mocktail"
+                width="200"
+                height="200"
+              >
+              <span class="medallion-caption">Bitmoji Toast</span>
+            </button>
+
+            <!-- Editorial Caption & Portrait Switcher -->
+            <div class="portrait-controls" role="group" aria-label="Choose celebrant portrait style">
+              <button type="button" class="portrait-pill is-active" data-portrait-id="editorial" aria-pressed="true">
+                Illustration
+              </button>
+              <button type="button" class="portrait-pill" data-portrait-id="bitmoji" aria-pressed="false">
+                3D Bitmoji
+              </button>
+              <button type="button" class="portrait-pill" data-portrait-id="photo" aria-pressed="false">
+                Photo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTRAIT GALLERY / CELEBRANT TRIO -->
+    <section class="section section-tinted" id="story" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Celebrating 40 Years</p>
+            <h2 id="story-heading" class="section-title">Three Portraits of <em>the Man Turning 40</em></h2>
+          </div>
+          <p class="section-intro">
+            Custom editorial art, a playful 3D Bitmoji raising a glass of Chapman, and a classic portrait—crafted especially for an unforgettable Abuja evening.
+          </p>
+        </div>
+
+        <div class="portrait-trio" id="portrait-trio">
+          <figure class="trio-card">
+            <div class="trio-frame">
+              <img
+                src="./assets/celebrant-editorial.jpg"
+                alt="Warm luxury painterly editorial portrait illustration of the birthday celebrant"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <span class="trio-kicker">01 · Fine Art</span>
+              <strong>The Editorial Portrait</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="trio-card trio-card-featured">
+            <div class="trio-frame">
+              <img
+                src="./assets/celebrant-bitmoji.jpg"
+                alt="Stylized 3D Bitmoji illustration of the birthday celebrant holding a chilled Chapman"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <span class="trio-kicker">02 · Custom AI Bitmoji</span>
+              <strong>The Birthday Toast</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="trio-card">
+            <div class="trio-frame">
+              <img
+                src="./assets/celebrant-photo.jpg"
+                alt="Original photograph of the birthday celebrant"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <span class="trio-kicker">03 · Keepsake</span>
+              <strong>The Man of the Hour</strong>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER OF THE DAY / ITINERARY -->
+    <section class="section" id="itinerary" aria-labelledby="itinerary-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Order of the Evening</p>
+            <h2 id="itinerary-heading" class="section-title">The Day's <em>Itinerary</em></h2>
+          </div>
+          <div class="dress-code-card">
+            <span class="dress-code-label">Dress Code</span>
+            <strong class="dress-code-title">Warm Luxury · Evening Chic</strong>
+            <span class="dress-code-note">Ivory, champagne, warm gold, or timeless evening wear</span>
+          </div>
+        </div>
+
+        <ol class="timeline" id="itinerary-list" aria-label="Birthday schedule timeline">
+          <!-- Hydrated from data.js -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MENUS SECTION -->
+    <section class="section section-tinted" id="menus" aria-labelledby="menus-heading">
+      <div class="container">
+        <div class="section-header section-header-centered">
+          <p class="eyebrow eyebrow-centered">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            The Curated Feast
+            <span class="eyebrow-line" aria-hidden="true"></span>
+          </p>
+          <h2 id="menus-heading" class="section-title">Dinner, Swallows &amp; <em>Mocktails</em></h2>
+          <p class="section-intro">
+            To confirm your availability, please choose either a <strong>Rice dish</strong> (with your preferred protein where applicable) <strong>or a Soup &amp; Swallow</strong>, paired with one <strong>Chilled Mocktail</strong>.
+          </p>
+        </div>
+
+        <!-- Culinary Editorial Hero Image -->
+        <figure class="culinary-banner">
+          <img
+            src="./assets/culinary-feast.jpg"
+            alt="Candlelit luxury Nigerian birthday table with smoky jollof rice, glazed peppered goat meat, rich soup, pounded yam, Chapman, and Virgin Colada"
+            loading="lazy"
+          >
+          <figcaption class="culinary-caption">
+            <span>Chickenandmore Kitchen · Private Birthday Service</span>
+            <span>Pre-selected plates served fresh at 6:45 PM</span>
+          </figcaption>
+        </figure>
+
+        <!-- Accessible Interactive Menu Tabs -->
+        <div class="menu-tabs-wrapper" id="menu-tabs">
+          <div class="tablist-scroller">
+            <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Birthday menu categories">
+              <button type="button" role="tab" id="tab-rice" aria-selected="true" focusgroupstart>
+                Signature Rice Dishes
+                <span class="tab-count">4</span>
+              </button>
+              <button type="button" role="tab" id="tab-swallow" aria-selected="false">
+                Traditional Soups &amp; Swallows
+                <span class="tab-count">6 + 3</span>
+              </button>
+              <button type="button" role="tab" id="tab-mocktails" aria-selected="false">
+                Chilled Mocktails
+                <span class="tab-count">4</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tab-panels-stack">
+            <!-- Panel 1: Rice -->
+            <div role="tabpanel" id="panel-rice" aria-labelledby="tab-rice" tabindex="0">
+              <div class="tab-panel-inner">
+                <div class="menu-panel-lead">
+                  <h3>Signature Rice Selections</h3>
+                  <p>Smokey Jollof Rice and Native Rice come with your choice of <strong>Peppered Goat Meat</strong>, <strong>Beef</strong>, or <strong>Chicken</strong>.</p>
+                </div>
+                <div class="menu-cards-grid" id="menu-rice-grid"></div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Soups & Swallows -->
+            <div role="tabpanel" id="panel-swallow" aria-labelledby="tab-swallow" hidden="until-found">
+              <div class="tab-panel-inner">
+                <div class="menu-panel-lead">
+                  <h3>Traditional Nigerian Soups &amp; Swallows</h3>
+                  <p>Pair any one of our six rich homemade soups with your favorite freshly turned swallow.</p>
+                </div>
+                <div class="soup-swallow-layout">
+                  <div>
+                    <h4 class="menu-subhead">Choose One Soup</h4>
+                    <div class="menu-cards-grid menu-cards-compact" id="menu-soups-grid"></div>
+                  </div>
+                  <div class="swallow-column">
+                    <h4 class="menu-subhead">Pair With One Swallow</h4>
+                    <div class="swallow-stack" id="menu-swallows-grid"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Mocktails -->
+            <div role="tabpanel" id="panel-mocktails" aria-labelledby="tab-mocktails" hidden="until-found">
+              <div class="tab-panel-inner">
+                <div class="menu-panel-lead">
+                  <h3>Chilled Mocktail Bar</h3>
+                  <p>Every confirmed guest enjoys their chosen signature mocktail served ice-cold alongside dinner.</p>
+                </div>
+                <div class="menu-cards-grid" id="menu-mocktails-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Example Pairing Rule Callout -->
+        <div class="pairing-callout" aria-labelledby="pairing-heading">
+          <div class="pairing-callout-copy">
+            <span class="pairing-badge">How to Confirm Your Plate</span>
+            <h3 id="pairing-heading">Choose Rice <em>or</em> Soup &amp; Swallow + 1 Mocktail</h3>
+            <p>Tap any example pairing below to load it directly into your RSVP menu selector, or mix and match your own combination.</p>
+          </div>
+          <div class="pairing-examples" id="pairing-examples">
+            <!-- Hydrated from data.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENUE & SCANNABLE QR CODE PASS (DARK LUXURY BAND) -->
+    <section class="section venue-section" id="venue" aria-labelledby="venue-heading">
+      <div class="container">
+        <div class="venue-pass">
+          <div class="venue-pass-details">
+            <p class="eyebrow eyebrow-gold"><span class="eyebrow-line" aria-hidden="true"></span>Venue &amp; Official Invitation Pass</p>
+            <h2 id="venue-heading" class="venue-title">Chickenandmore<br><em>Wuse II, Abuja</em></h2>
+            <p class="venue-address">No. 26 Ndjamena Crescent, Wuse II, Abuja</p>
+
+            <dl class="venue-meta-grid">
+              <div class="venue-meta-item">
+                <dt>Celebration Date</dt>
+                <dd>Saturday, 9 January 2027</dd>
+              </div>
+              <div class="venue-meta-item">
+                <dt>Doors Open</dt>
+                <dd>5:00 PM Prompt</dd>
+              </div>
+              <div class="venue-meta-item">
+                <dt>Confirmation Deadline</dt>
+                <dd>15 December 2026</dd>
+              </div>
+              <div class="venue-meta-item">
+                <dt>RSVP Concierge</dt>
+                <dd class="concierge-inline">
+                  <span><strong>Oluwakemi</strong> · <a href="tel:08141727469" class="gold-link">08141727469</a></span>
+                  <span class="contact-icon-group">
+                    <a
+                      href="tel:08141727469"
+                      class="contact-icon-btn contact-icon-btn-dark"
+                      aria-label="Call Oluwakemi at 08141727469"
+                      title="Call Oluwakemi"
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      <span>Call</span>
+                    </a>
+                    <a
+                      href="https://wa.me/2348141727469?text=Hello%20Oluwakemi%2C%20I%27m%20reaching%20out%20about%20the%2040th%20Birthday%20RSVP."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-icon-btn contact-icon-btn-wa"
+                      aria-label="Message Oluwakemi on WhatsApp at 08141727469"
+                      title="WhatsApp Oluwakemi"
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                      </svg>
+                      <span>WhatsApp</span>
+                    </a>
+                  </span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="venue-actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Chickenandmore+No.+26+Ndjamena+Crescent+Wuse+II+Abuja"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold"
+              >
+                Open in Google Maps
+              </a>
+              <button type="button" class="btn btn-dark-outline" id="download-ics-btn">
+                Add to Calendar (.ics)
+              </button>
+              <button type="button" class="btn btn-dark-outline" id="copy-rsvp-phone-btn">
+                Copy Oluwakemi's Number
+              </button>
+            </div>
+          </div>
+
+          <!-- Real Scannable QR Code Card -->
+          <div class="venue-qr-card">
+            <div class="qr-frame">
+              <img
+                src="./assets/venue-qr.svg"
+                alt="Scannable QR code for Google Maps directions to Chickenandmore, No. 26 Ndjamena Crescent, Wuse II, Abuja"
+                width="220"
+                height="220"
+              >
+            </div>
+            <p class="qr-title">Scan for Directions</p>
+            <p class="qr-subtitle">Chickenandmore · No. 26 Ndjamena Crescent</p>
+            <button type="button" class="btn btn-gold-ghost btn-sm" id="open-qr-modal-btn">
+              Enlarge Venue QR Pass
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUEST LIST — INTERACTIVE ATTENDANCE & MENU TRACKER -->
+    <section class="section" id="guests" aria-labelledby="guests-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Honored Guests</p>
+            <h2 id="guests-heading" class="section-title">The <em>Guest List</em></h2>
+          </div>
+          <p class="section-intro">
+            Find your name below to confirm your attendance and select your birthday meal &amp; mocktail. Your selection updates live on the board.
+          </p>
+        </div>
+
+        <!-- Live Guest Stats Strip -->
+        <div class="guest-stats" aria-label="RSVP attendance summary">
+          <div class="stat-card">
+            <span class="stat-number" id="stat-total">26</span>
+            <span class="stat-label">Invited Guests</span>
+          </div>
+          <div class="stat-card stat-card-confirmed">
+            <span class="stat-number" id="stat-confirmed">0</span>
+            <span class="stat-label">Confirmed Attending</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-menus">0</span>
+            <span class="stat-label">Menus Selected</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-pending">26</span>
+            <span class="stat-label">Awaiting RSVP</span>
+          </div>
+        </div>
+
+        <!-- Accessible Search & Status Filter Bar -->
+        <div class="guest-toolbar">
+          <search class="guest-search-wrap">
+            <label for="guest-search-input" class="visually-hidden">Search guest list by name</label>
+            <input
+              type="search"
+              id="guest-search-input"
+              name="guest_search"
+              placeholder="Find your name on the guest list…"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+            >
+          </search>
+
+          <div class="guest-filters" role="group" aria-label="Filter guests by RSVP status">
+            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All (26)</button>
+            <button type="button" class="filter-chip" data-filter="attending" aria-pressed="false">Confirmed</button>
+            <button type="button" class="filter-chip" data-filter="pending" aria-pressed="false">Awaiting</button>
+            <button type="button" class="filter-chip" data-filter="declined" aria-pressed="false">Unable to Attend</button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="open-kitchen-summary-btn">
+            Host Kitchen Summary
+          </button>
+        </div>
+
+        <!-- 26 Guest Cards Grid -->
+        <div class="guest-grid" id="guest-grid" aria-live="polite">
+          <!-- Hydrated from data.js + localStorage -->
+        </div>
+        <p class="empty-search-msg" id="guest-empty-msg" hidden>No guest matches that search. Try another name or clear the filter.</p>
+      </div>
+    </section>
+
+    <!-- RSVP & MENU SELECTION FORM -->
+    <section class="section section-tinted" id="rsvp" aria-labelledby="rsvp-heading">
+      <div class="container rsvp-layout">
+        <!-- Left Column: Concierge Info + Bitmoji Card -->
+        <aside class="rsvp-aside">
+          <div class="rsvp-bitmoji-card">
+            <img
+              src="./assets/celebrant-bitmoji.jpg"
+              alt="3D Birthday Bitmoji raising a glass of Chapman"
+              width="280"
+              height="280"
+              loading="lazy"
+            >
+            <div class="rsvp-bitmoji-copy">
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>RSVP Concierge</p>
+              <h3>Confirm with <em>Oluwakemi</em></h3>
+              <p>
+                Please lock in your attendance and personal meal pairing before <strong>15 December 2026</strong> so the kitchen at Chickenandmore prepares your exact plate.
+              </p>
+              <div class="concierge-contact">
+                <span>Direct Line &amp; WhatsApp</span>
+                <div class="concierge-number-row">
+                  <a href="tel:08141727469" class="concierge-phone">0814 172 7469</a>
+                  <div class="contact-icon-group">
+                    <a
+                      href="tel:08141727469"
+                      class="contact-icon-btn contact-icon-btn-light"
+                      aria-label="Call Oluwakemi at 08141727469"
+                      title="Call Oluwakemi"
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                      <span>Call</span>
+                    </a>
+                    <a
+                      href="https://wa.me/2348141727469?text=Hello%20Oluwakemi%2C%20I%27m%20reaching%20out%20about%20the%2040th%20Birthday%20RSVP."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-icon-btn contact-icon-btn-wa"
+                      aria-label="Message Oluwakemi on WhatsApp at 08141727469"
+                      title="WhatsApp Oluwakemi"
+                    >
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                      </svg>
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rsvp-rules-card">
+            <h4>Quick Pairing Reminder</h4>
+            <ul>
+              <li>Select your name from the official guest list.</li>
+              <li>Pick <strong>either</strong> a Rice dish <em>or</em> a Soup + Swallow.</li>
+              <li>For <strong>Smokey Jollof</strong> or <strong>Native Rice</strong>, choose Peppered Goat Meat, Beef, or Chicken.</li>
+              <li>Add your favorite <strong>Chilled Mocktail</strong> to complete your RSVP.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right Column: Accessible Multi-Part RSVP & Menu Form -->
+        <div class="rsvp-form-card">
+          <div class="rsvp-form-header">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Availability &amp; Menu Selection</p>
+            <h2 id="rsvp-heading" class="section-title">Confirm Your <em>Seat &amp; Plate</em></h2>
+          </div>
+
+          <form id="rsvp-form" action="#rsvp" method="POST" aria-labelledby="rsvp-heading" novalidate>
+            <!-- 1. Select Guest Name -->
+            <div class="form-field">
+              <label for="rsvp-guest">Your Name on the Guest List <span aria-hidden="true">*</span></label>
+              <span id="rsvp-guest-hint" class="field-hint">Select your name from the 26 invited guests to confirm or update your plate.</span>
+              <select
+                id="rsvp-guest"
+                name="guest_name"
+                required
+                aria-describedby="rsvp-guest-hint"
+                data-error="rsvp-guest-error"
+              >
+                <option value="">— Choose your name —</option>
+              </select>
+              <div id="rsvp-guest-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Please choose your name from the guest list.
+              </div>
+            </div>
+
+            <!-- 2. Attendance Radio Group -->
+            <fieldset class="form-fieldset" id="attendance-fieldset">
+              <legend>Will you be attending? <span aria-hidden="true">*</span></legend>
+              <div class="choice-grid choice-grid-2">
+                <div class="choice-card">
+                  <input type="radio" id="att-yes" name="attendance" value="attending" required checked>
+                  <label for="att-yes">
+                    <strong>Joyfully Attending</strong>
+                    <span>I'll be there at 5:00 PM &amp; ready to dine</span>
+                  </label>
+                </div>
+                <div class="choice-card">
+                  <input type="radio" id="att-no" name="attendance" value="declined" required>
+                  <label for="att-no">
+                    <strong>Regretfully Unable</strong>
+                    <span>Sending warm wishes from afar</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Curated Menu Section (hidden when declining) -->
+            <div id="menu-selection-region" class="menu-selection-region">
+              <!-- Meal Track Toggle -->
+              <fieldset class="form-fieldset">
+                <legend>Choose Your Main Course Style <span aria-hidden="true">*</span></legend>
+                <div class="choice-grid choice-grid-2">
+                  <div class="choice-card">
+                    <input type="radio" id="track-rice" name="meal_track" value="rice" checked>
+                    <label for="track-rice">
+                      <strong>Signature Rice Dish</strong>
+                      <span>Chinese Fried, Asun, Smokey Jollof, or Native Rice</span>
+                    </label>
+                  </div>
+                  <div class="choice-card">
+                    <input type="radio" id="track-swallow" name="meal_track" value="swallow">
+                    <label for="track-swallow">
+                      <strong>Traditional Soup &amp; Swallow</strong>
+                      <span>Choose 1 Soup + 1 Swallow</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Rice Branch -->
+              <div id="rice-branch" class="meal-branch">
+                <fieldset class="form-fieldset">
+                  <legend>Select Your Rice Dish <span aria-hidden="true">*</span></legend>
+                  <div class="choice-grid choice-grid-2" id="rsvp-rice-options">
+                    <!-- Hydrated radios -->
+                  </div>
+                  <div id="rsvp-rice-error" class="error-msg" hidden>
+                    <span role="img" aria-label="Error">⚠</span> Please select one rice dish.
+                  </div>
+                </fieldset>
+
+                <!-- Conditional Protein Selector (Smokey Jollof & Native Rice) -->
+                <fieldset class="form-fieldset protein-fieldset" id="protein-fieldset" hidden>
+                  <legend>Choose Your Protein Pairing <span aria-hidden="true">*</span></legend>
+                  <p class="field-hint">Required for Smokey Jollof Rice and Native Rice.</p>
+                  <div class="choice-grid choice-grid-3" id="rsvp-protein-options">
+                    <!-- Hydrated radios -->
+                  </div>
+                  <div id="rsvp-protein-error" class="error-msg" hidden>
+                    <span role="img" aria-label="Error">⚠</span> Please choose Peppered Goat Meat, Beef, or Chicken.
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- Soup & Swallow Branch -->
+              <div id="swallow-branch" class="meal-branch" hidden>
+                <div class="form-field">
+                  <label for="rsvp-soup">Choose Your Soup <span aria-hidden="true">*</span></label>
+                  <span id="rsvp-soup-hint" class="field-hint">Select from our six traditional Nigerian soups.</span>
+                  <select
+                    id="rsvp-soup"
+                    name="soup"
+                    aria-describedby="rsvp-soup-hint"
+                    data-error="rsvp-soup-error"
+                  >
+                    <option value="">— Choose a soup —</option>
+                  </select>
+                  <div id="rsvp-soup-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠</span> Please choose a soup to pair with your swallow.
+                  </div>
+                </div>
+
+                <fieldset class="form-fieldset">
+                  <legend>Choose Your Swallow <span aria-hidden="true">*</span></legend>
+                  <div class="choice-grid choice-grid-3" id="rsvp-swallow-options">
+                    <!-- Hydrated radios -->
+                  </div>
+                  <div id="rsvp-swallow-error" class="error-msg" hidden>
+                    <span role="img" aria-label="Error">⚠</span> Please choose Semo, Pounded Yam, or Plantain Flour.
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- Mocktail Selection -->
+              <fieldset class="form-fieldset">
+                <legend>Choose Your Chilled Mocktail <span aria-hidden="true">*</span></legend>
+                <div class="choice-grid choice-grid-2" id="rsvp-mocktail-options">
+                  <!-- Hydrated radios -->
+                </div>
+                <div id="rsvp-mocktail-error" class="error-msg" hidden>
+                  <span role="img" aria-label="Error">⚠</span> Please choose one mocktail to complete your order.
+                </div>
+              </fieldset>
+
+              <!-- Live Order Preview -->
+              <div class="live-order-preview" aria-live="polite">
+                <span class="preview-label">Your Curated Birthday Plate</span>
+                <strong class="preview-value" id="live-order-text">Select a dish &amp; mocktail above…</strong>
+              </div>
+            </div>
+
+            <!-- 4. Dietary / Special Notes -->
+            <div class="form-field">
+              <label for="rsvp-dietary">Dietary Preferences or Special Note <span class="optional-tag">(Optional)</span></label>
+              <span id="rsvp-dietary-hint" class="field-hint">Allergies, spice level preference, or a quick note for Oluwakemi.</span>
+              <textarea
+                id="rsvp-dietary"
+                name="dietary_note"
+                rows="2"
+                maxlength="240"
+                placeholder="e.g., Mild pepper please, or no shellfish…"
+                aria-describedby="rsvp-dietary-hint"
+              ></textarea>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg" id="rsvp-submit-btn">
+                Confirm Attendance &amp; Save Menu
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation Banner (shown after submitting) -->
+          <div class="rsvp-confirmation" id="rsvp-confirmation" hidden role="status" aria-live="polite">
+            <div class="confirm-top">
+              <img
+                src="./assets/celebrant-bitmoji.jpg"
+                alt="Celebrant 3D Bitmoji toasting your confirmation"
+                width="76"
+                height="76"
+                class="confirm-avatar"
+              >
+              <div>
+                <p class="confirm-kicker">RSVP Recorded</p>
+                <h3 id="confirm-headline">Thank you!</h3>
+                <p id="confirm-summary" class="confirm-summary"></p>
+              </div>
+            </div>
+            <div class="confirm-actions">
+              <a
+                id="whatsapp-confirm-link"
+                href="https://wa.me/2348141727469"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold"
+              >
+                Send to Oluwakemi on WhatsApp
+              </a>
+              <button type="button" class="btn btn-outline" id="copy-rsvp-summary-btn">
+                Copy Confirmation Text
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIGITAL GUESTBOOK / BIRTHDAY WISHES WALL -->
+    <section class="section" id="wishes" aria-labelledby="wishes-heading">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Digital Guestbook</p>
+            <h2 id="wishes-heading" class="section-title">Birthday <em>Wishes &amp; Toasts</em></h2>
+          </div>
+          <p class="section-intro">
+            Leave a heartfelt note, inside joke, or prayer for the celebrant to treasure long after the candles are blown out.
+          </p>
+        </div>
+
+        <div class="wishes-layout">
+          <!-- Wishes Form -->
+          <form class="wish-form-card" id="wish-form" action="#wishes" method="POST" aria-labelledby="wish-form-title" novalidate>
+            <h3 id="wish-form-title">Sign the Guestbook</h3>
+
+            <div class="form-field">
+              <label for="wish-author">Your Name <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="wish-author"
+                name="wish_author"
+                required
+                minlength="2"
+                maxlength="60"
+                autocomplete="name"
+                list="guest-names-datalist"
+                placeholder="e.g., Taiwo, Bukky, Bro Wale…"
+                data-error="wish-author-error"
+              >
+              <datalist id="guest-names-datalist"></datalist>
+              <div id="wish-author-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Please enter your name (at least 2 characters).
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="wish-tag">Toast Vibe <span class="optional-tag">(Optional)</span></label>
+              <select id="wish-tag" name="wish_tag">
+                <option value="Warm Wishes">Warm Wishes</option>
+                <option value="Cheers to More Grace">Cheers to More Grace</option>
+                <option value="Family Blessing">Family Blessing</option>
+                <option value="Day One">Day One</option>
+                <option value="Golden Year">Golden Year</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="wish-message">Your Birthday Message <span aria-hidden="true">*</span></label>
+              <textarea
+                id="wish-message"
+                name="wish_message"
+                rows="4"
+                required
+                minlength="6"
+                maxlength="360"
+                placeholder="Write a warm birthday tribute or toast…"
+                data-error="wish-message-error"
+              ></textarea>
+              <div id="wish-message-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Please write a short birthday message (at least 6 characters).
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Post Birthday Wish</button>
+            <p class="form-status-note" id="wish-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Wishes Wall Grid -->
+          <div class="wishes-wall" id="wishes-wall" aria-live="polite">
+            <!-- Hydrated from data.js + localStorage -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-monogram">XL · 40TH</span>
+        <p>The 40th Birthday Soirée · Saturday, 9 January 2027 · 5:00 PM</p>
+        <p class="footer-address">Chickenandmore · No. 26 Ndjamena Crescent, Wuse II, Abuja</p>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-rsvp-row">
+          <p>RSVP Concierge: <strong>Oluwakemi</strong> · <a href="tel:08141727469">08141727469</a></p>
+          <span class="contact-icon-group">
+            <a
+              href="tel:08141727469"
+              class="contact-icon-btn contact-icon-btn-dark"
+              aria-label="Call Oluwakemi at 08141727469"
+              title="Call Oluwakemi"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span>Call</span>
+            </a>
+            <a
+              href="https://wa.me/2348141727469?text=Hello%20Oluwakemi%2C%20I%27m%20reaching%20out%20about%20the%2040th%20Birthday%20RSVP."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-icon-btn contact-icon-btn-wa"
+              aria-label="Message Oluwakemi on WhatsApp at 08141727469"
+              title="WhatsApp Oluwakemi"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </span>
+        </div>
+        <p>Confirmation Deadline: <strong>15 December 2026</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG 1: Full-Size Venue QR Pass -->
+  <dialog id="qr-dialog" class="luxury-dialog" closedby="any" aria-labelledby="qr-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Official Venue Pass</p>
+          <h1 id="qr-dialog-title" class="dialog-title">Chickenandmore · Wuse II</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close venue QR pass" autofocus>✕</button>
+        </form>
+      </div>
+      <div class="qr-dialog-body">
+        <div class="qr-dialog-frame">
+          <img
+            src="./assets/venue-qr.svg"
+            alt="Large scannable QR code for Google Maps directions to Chickenandmore, No. 26 Ndjamena Crescent, Wuse II, Abuja"
+            width="280"
+            height="280"
+          >
+        </div>
+        <p class="qr-dialog-address"><strong>No. 26 Ndjamena Crescent, Wuse II, Abuja</strong></p>
+        <p class="qr-dialog-meta">Saturday, 9 January 2027 · 5:00 PM Prompt</p>
+        <div class="dialog-actions">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Chickenandmore+No.+26+Ndjamena+Crescent+Wuse+II+Abuja"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Launch Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL DIALOG 2: Host Kitchen & Guest Summary -->
+  <dialog id="kitchen-dialog" class="luxury-dialog luxury-dialog-wide" closedby="any" aria-labelledby="kitchen-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>For Oluwakemi &amp; Chickenandmore</p>
+          <h1 id="kitchen-dialog-title" class="dialog-title">Host Kitchen &amp; RSVP Summary</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="Close kitchen summary" autofocus>✕</button>
+        </form>
+      </div>
+      <div class="kitchen-dialog-body" id="kitchen-summary-content">
+        <!-- Dynamically populated -->
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary" id="copy-kitchen-order-btn">Copy Full Kitchen Order</button>
+        <a
+          id="whatsapp-kitchen-btn"
+          href="https://wa.me/2348141727469"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold"
+        >
+          Send Summary to Oluwakemi
+        </a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast notification region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
