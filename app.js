@@ -266,6 +266,7 @@ function renderMenus() {
   const riceGrid = document.getElementById("menu-rice-grid");
   const soupsGrid = document.getElementById("menu-soups-grid");
   const swallowsGrid = document.getElementById("menu-swallows-grid");
+  const proteinsGrid = document.getElementById("menu-proteins-grid");
   const mocktailsGrid = document.getElementById("menu-mocktails-grid");
   const pairingBox = document.getElementById("pairing-examples");
 
@@ -296,7 +297,7 @@ function renderMenus() {
         for (const protein of EVENT_CONFIG.menus.proteins) {
           const span = document.createElement("span");
           span.className = "protein-pill";
-          span.textContent = protein;
+          span.textContent = protein.name;
           pills.append(span);
         }
         card.append(pills);
@@ -309,7 +310,11 @@ function renderMenus() {
       btn.addEventListener("click", () => {
         prepopulateMenuSelection({ mealTrack: "rice", riceDish: item.name });
         scrollToRSVP();
-        showToast(`${item.name} selected — choose your mocktail below.`);
+        showToast(
+          item.needsProtein
+            ? `${item.name} selected — choose your peppered protein & mocktail below.`
+            : `${item.name} selected — choose your mocktail below.`
+        );
       });
       card.append(btn);
       riceGrid.append(card);
@@ -367,6 +372,52 @@ function renderMenus() {
 
       card.append(h4, desc, btn);
       swallowsGrid.append(card);
+    }
+  }
+
+  if (proteinsGrid) {
+    proteinsGrid.textContent = "";
+    for (const protein of EVENT_CONFIG.menus.proteins) {
+      const card = document.createElement("article");
+      card.className = "menu-item-card";
+
+      const top = document.createElement("div");
+      top.className = "menu-item-top";
+      const h4 = document.createElement("h4");
+      h4.textContent = protein.name;
+      const tag = document.createElement("span");
+      tag.className = "menu-tag";
+      tag.textContent = protein.tag;
+      top.append(h4, tag);
+
+      const desc = document.createElement("p");
+      desc.className = "menu-item-desc";
+      desc.textContent = protein.description;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "menu-pick-btn";
+      btn.textContent = "Select Protein →";
+      btn.addEventListener("click", () => {
+        const form = document.getElementById("rsvp-form");
+        const currentTrack = form ? getSelectedRadio(form, "meal_track") || "rice" : "rice";
+        const currentRice = form ? getSelectedRadio(form, "rice_dish") : "";
+        // Never attach protein to Chinese Fried Rice or Asun Rice
+        if (currentTrack === "rice" && currentRice && !riceNeedsProtein(currentRice)) {
+          prepopulateMenuSelection({ mealTrack: "rice", riceDish: "Smokey Jollof Rice", protein: protein.name });
+          showToast(`${protein.name} selected with Smokey Jollof (switch to Native Rice or Soup & Swallow if preferred).`);
+        } else if (currentTrack === "rice" && !currentRice) {
+          prepopulateMenuSelection({ mealTrack: "rice", riceDish: "Smokey Jollof Rice", protein: protein.name });
+          showToast(`${protein.name} selected — pair with Smokey Jollof, Native Rice, or any Soup & Swallow!`);
+        } else {
+          prepopulateMenuSelection({ protein: protein.name });
+          showToast(`${protein.name} added to your plate!`);
+        }
+        scrollToRSVP();
+      });
+
+      card.append(top, desc, btn);
+      proteinsGrid.append(card);
     }
   }
 
@@ -438,10 +489,11 @@ function formatOrderCombo(entry) {
   const parts = [];
   if (entry.mealTrack === "rice" && entry.riceDish) {
     parts.push(entry.riceDish);
-    if (entry.protein) parts.push(entry.protein);
+    if (riceNeedsProtein(entry.riceDish) && entry.protein) parts.push(entry.protein);
   } else if (entry.mealTrack === "swallow" && entry.soup && entry.swallow) {
     parts.push(entry.soup);
     parts.push(entry.swallow);
+    if (entry.protein) parts.push(entry.protein);
   }
   if (entry.mocktail) parts.push(entry.mocktail);
   return parts.join(" + ");
@@ -655,15 +707,17 @@ function hydrateRSVPControls() {
           `rice-${item.id}`,
           item.name,
           item.name,
-          item.needsProtein ? "Includes choice of protein" : item.tag
+          item.needsProtein ? "Choose peppered protein" : "No separate protein"
         )
       );
     });
   }
 
   if (proteinBox) {
-    EVENT_CONFIG.menus.proteins.forEach((protein, i) => {
-      proteinBox.append(createRadioCard("protein", `protein-${i}`, protein, protein, ""));
+    EVENT_CONFIG.menus.proteins.forEach((protein) => {
+      proteinBox.append(
+        createRadioCard("protein", `protein-${protein.id}`, protein.name, protein.name, protein.tag)
+      );
     });
   }
 
@@ -704,6 +758,11 @@ function riceNeedsProtein(riceName) {
   return Boolean(dish && dish.needsProtein);
 }
 
+function selectionNeedsProtein(mealTrack, riceDish) {
+  if (mealTrack === "swallow") return true;
+  return riceNeedsProtein(riceDish);
+}
+
 function syncRSVPVisibilityAndPreview() {
   const form = document.getElementById("rsvp-form");
   if (!form) return;
@@ -720,6 +779,7 @@ function syncRSVPVisibilityAndPreview() {
   const riceBranch = document.getElementById("rice-branch");
   const swallowBranch = document.getElementById("swallow-branch");
   const proteinFieldset = document.getElementById("protein-fieldset");
+  const excludedNote = document.getElementById("protein-excluded-note");
   const soupSelect = document.getElementById("rsvp-soup");
   const previewEl = document.getElementById("live-order-text");
 
@@ -729,8 +789,11 @@ function syncRSVPVisibilityAndPreview() {
   if (riceBranch) riceBranch.hidden = !isAttending || mealTrack !== "rice";
   if (swallowBranch) swallowBranch.hidden = !isAttending || mealTrack !== "swallow";
 
-  const showProtein = isAttending && mealTrack === "rice" && riceNeedsProtein(riceDish);
+  const showProtein = isAttending && selectionNeedsProtein(mealTrack, riceDish);
   if (proteinFieldset) proteinFieldset.hidden = !showProtein;
+
+  const isExcludedRice = isAttending && mealTrack === "rice" && Boolean(riceDish) && !riceNeedsProtein(riceDish);
+  if (excludedNote) excludedNote.hidden = !isExcludedRice;
 
   if (soupSelect) {
     soupSelect.required = isAttending && mealTrack === "swallow";
@@ -745,19 +808,19 @@ function syncRSVPVisibilityAndPreview() {
     const parts = [];
     if (mealTrack === "rice") {
       if (riceDish) parts.push(riceDish);
-      if (showProtein && protein) parts.push(protein);
-      else if (showProtein) parts.push("[Choose Protein]");
+      else parts.push("[Choose Rice]");
+      if (showProtein) {
+        parts.push(protein || "[Choose Peppered Protein]");
+      }
     } else {
-      if (soup) parts.push(soup);
-      else parts.push("[Choose Soup]");
-      if (swallow) parts.push(swallow);
-      else parts.push("[Choose Swallow]");
+      parts.push(soup || "[Choose Soup]");
+      parts.push(swallow || "[Choose Swallow]");
+      parts.push(protein || "[Choose Peppered Protein]");
     }
 
-    if (mocktail) parts.push(mocktail);
-    else parts.push("[Choose Mocktail]");
+    parts.push(mocktail || "[Choose Mocktail]");
 
-    previewEl.textContent = parts.length ? parts.join(" + ") : "Select a dish & mocktail above…";
+    previewEl.textContent = parts.join(" + ");
   }
 }
 
@@ -922,12 +985,6 @@ function initRSVPForm() {
           form.querySelector('input[name="rice_dish"]')?.focus();
           return;
         }
-        if (riceNeedsProtein(riceDish) && !protein) {
-          const err = document.getElementById("rsvp-protein-error");
-          if (err) err.hidden = false;
-          form.querySelector('input[name="protein"]')?.focus();
-          return;
-        }
       } else {
         if (!soup) {
           soupEl?.reportValidity();
@@ -940,6 +997,13 @@ function initRSVPForm() {
           form.querySelector('input[name="swallow"]')?.focus();
           return;
         }
+      }
+
+      if (selectionNeedsProtein(mealTrack, riceDish) && !protein) {
+        const err = document.getElementById("rsvp-protein-error");
+        if (err) err.hidden = false;
+        form.querySelector('input[name="protein"]')?.focus();
+        return;
       }
 
       if (!mocktail) {
@@ -955,7 +1019,7 @@ function initRSVPForm() {
       mealTrack: attendance === "attending" ? mealTrack : "",
       riceDish: attendance === "attending" && mealTrack === "rice" ? riceDish : "",
       protein:
-        attendance === "attending" && mealTrack === "rice" && riceNeedsProtein(riceDish)
+        attendance === "attending" && selectionNeedsProtein(mealTrack, riceDish)
           ? protein
           : "",
       soup: attendance === "attending" && mealTrack === "swallow" ? soup : "",
@@ -1268,6 +1332,7 @@ function initDialogs() {
 
 function buildKitchenReportData() {
   const mainsTally = new Map();
+  const proteinTally = new Map();
   const mocktailTally = new Map();
   const confirmedList = [];
   const pendingList = [];
@@ -1282,14 +1347,23 @@ function buildKitchenReportData() {
         note: entry.dietaryNote || "",
       });
 
+      const eligibleProtein = selectionNeedsProtein(entry.mealTrack, entry.riceDish)
+        ? entry.protein
+        : "";
+
       const mainKey =
         entry.mealTrack === "rice"
-          ? entry.protein
-            ? `${entry.riceDish} (${entry.protein})`
+          ? eligibleProtein
+            ? `${entry.riceDish} (${eligibleProtein})`
             : entry.riceDish
-          : `${entry.soup} + ${entry.swallow}`;
+          : eligibleProtein
+            ? `${entry.soup} + ${entry.swallow} (${eligibleProtein})`
+            : `${entry.soup} + ${entry.swallow}`;
 
       if (mainKey) mainsTally.set(mainKey, (mainsTally.get(mainKey) || 0) + 1);
+      if (eligibleProtein) {
+        proteinTally.set(eligibleProtein, (proteinTally.get(eligibleProtein) || 0) + 1);
+      }
       if (entry.mocktail) mocktailTally.set(entry.mocktail, (mocktailTally.get(entry.mocktail) || 0) + 1);
     } else if (!entry) {
       pendingList.push(guest.name);
@@ -1306,6 +1380,11 @@ function buildKitchenReportData() {
       ? [...mainsTally.entries()].map(([k, v]) => `• ${k}: ${v}`)
       : ["• No confirmed orders yet"]),
     "",
+    "PEPPERED PROTEINS TALLY:",
+    ...(proteinTally.size
+      ? [...proteinTally.entries()].map(([k, v]) => `• ${k}: ${v}`)
+      : ["• No separate proteins ordered yet"]),
+    "",
     "MOCKTAILS TALLY:",
     ...(mocktailTally.size
       ? [...mocktailTally.entries()].map(([k, v]) => `• ${k}: ${v}`)
@@ -1319,6 +1398,7 @@ function buildKitchenReportData() {
 
   return {
     mainsTally,
+    proteinTally,
     mocktailTally,
     confirmedList,
     pendingList,
@@ -1368,6 +1448,11 @@ function renderKitchenSummary() {
       "Mains Kitchen Tally",
       [...report.mainsTally.entries()].map(([k, v]) => [k, `× ${v}`]),
       "No guests have confirmed their main dish yet."
+    ),
+    makeBlock(
+      "Peppered Proteins Tally",
+      [...report.proteinTally.entries()].map(([k, v]) => [k, `× ${v}`]),
+      "No separate proteins ordered yet (excluded from Chinese Fried Rice & Asun Rice)."
     ),
     makeBlock(
       "Mocktail Bar Tally",

@@ -18,7 +18,7 @@ export const EVENT_CONFIG = {
   displayDate: "Saturday, 9 January 2027",
   shortDate: "9 Jan 2027",
   displayTime: "5:00 PM Prompt",
-  confirmationDeadline: "15 December 2026",
+  confirmationDeadline: "Sunday, 20th December 2026",
 
   // Venue Details
   venue: {
@@ -116,36 +116,58 @@ export const EVENT_CONFIG = {
         id: "chinese-fried-rice",
         name: "Chinese Fried Rice",
         needsProtein: false,
-        tag: "Chef's Classic",
+        tag: "Complete Dish · No Extra Protein",
         description:
-          "Fragrant wok-tossed rice with crisp garden vegetables, sesame aromatics, and delicate seasoning.",
+          "Fragrant wok-tossed rice with crisp garden vegetables, sesame aromatics, and delicate seasoning. Served as-is (excluded from separate protein selection).",
       },
       {
         id: "asun-rice",
         name: "Asun Rice",
         needsProtein: false,
-        tag: "Signature Dish",
+        tag: "Complete Dish · No Extra Protein",
         description:
-          "Spicy, fire-grilled peppered goat meat folded directly into richly spiced celebratory rice.",
+          "Spicy, fire-grilled peppered goat meat folded directly into richly spiced celebratory rice. Served complete (excluded from separate protein selection).",
       },
       {
         id: "smokey-jollof-rice",
         name: "Smokey Jollof Rice",
         needsProtein: true,
-        tag: "Party Favorite",
+        tag: "Includes Peppered Protein",
         description:
-          "Authentic wood-smoke kissed Nigerian jollof paired with your choice of peppered goat meat, beef, or chicken.",
+          "Authentic wood-smoke kissed Nigerian jollof paired with your choice of Peppered Goat Meat, Peppered Chicken, or Peppered Beef.",
       },
       {
         id: "native-rice",
         name: "Native Rice",
         needsProtein: true,
-        tag: "Traditional",
+        tag: "Includes Peppered Protein",
         description:
-          "Rich palm-oil infused local delicacy with aromatic indigenous spices, served with peppered goat meat, beef, or chicken.",
+          "Rich palm-oil infused local delicacy with aromatic indigenous spices, served with your choice of Peppered Goat Meat, Peppered Chicken, or Peppered Beef.",
       },
     ],
-    proteins: ["Peppered Goat Meat", "Beef", "Chicken"],
+    proteins: [
+      {
+        id: "peppered-goat-meat",
+        name: "Peppered Goat Meat",
+        tag: "House Favorite",
+        description:
+          "Tender slow-braised goat meat tossed in a bold, smoky Nigerian pepper sauce.",
+      },
+      {
+        id: "peppered-chicken",
+        name: "Peppered Chicken",
+        tag: "Grilled & Glazed",
+        description:
+          "Succulent golden-grilled chicken glazed in rich, aromatic peppered sauce.",
+      },
+      {
+        id: "peppered-beef",
+        name: "Peppered Beef",
+        tag: "Savory Classic",
+        description:
+          "Juicy seared beef cuts simmered in a rich, savory pepper reduction.",
+      },
+    ],
     soups: [
       {
         id: "vegetable-soup",
@@ -241,10 +263,10 @@ export const EVENT_CONFIG = {
         mocktail: "Chapman",
       },
       {
-        label: "Banga + Semo + Virgin Mojito",
+        label: "Banga + Semo + Peppered Beef + Virgin Mojito",
         mealTrack: "swallow",
         riceDish: "",
-        protein: "",
+        protein: "Peppered Beef",
         soup: "Banga",
         swallow: "Semo",
         mocktail: "Virgin Mojito",

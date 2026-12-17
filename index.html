@@ -75,7 +75,7 @@
             </div>
             <div class="fact-item">
               <dt>RSVP Deadline</dt>
-              <dd>15 December 2026</dd>
+              <dd>Sun, 20th Dec 2026</dd>
             </div>
           </dl>
 
@@ -248,9 +248,9 @@
             The Curated Feast
             <span class="eyebrow-line" aria-hidden="true"></span>
           </p>
-          <h2 id="menus-heading" class="section-title">Dinner, Swallows &amp; <em>Mocktails</em></h2>
+          <h2 id="menus-heading" class="section-title">Dinner, Proteins &amp; <em>Mocktails</em></h2>
           <p class="section-intro">
-            To confirm your availability, please choose either a <strong>Rice dish</strong> (with your preferred protein where applicable) <strong>or a Soup &amp; Swallow</strong>, paired with one <strong>Chilled Mocktail</strong>.
+            To confirm your availability, choose either a <strong>Rice dish</strong> or a <strong>Soup &amp; Swallow</strong>, pick your <strong>Peppered Protein</strong> (included with Smokey Jollof, Native Rice, and Soups &amp; Swallows — excluded from Chinese Fried Rice &amp; Asun Rice), and pair with one <strong>Chilled Mocktail</strong>.
           </p>
         </div>
 
@@ -279,6 +279,10 @@
                 Traditional Soups &amp; Swallows
                 <span class="tab-count">6 + 3</span>
               </button>
+              <button type="button" role="tab" id="tab-proteins" aria-selected="false">
+                Peppered Proteins
+                <span class="tab-count">3</span>
+              </button>
               <button type="button" role="tab" id="tab-mocktails" aria-selected="false">
                 Chilled Mocktails
                 <span class="tab-count">4</span>
@@ -292,7 +296,7 @@
               <div class="tab-panel-inner">
                 <div class="menu-panel-lead">
                   <h3>Signature Rice Selections</h3>
-                  <p>Smokey Jollof Rice and Native Rice come with your choice of <strong>Peppered Goat Meat</strong>, <strong>Beef</strong>, or <strong>Chicken</strong>.</p>
+                  <p>Smokey Jollof Rice and Native Rice include your choice of <strong>Peppered Goat Meat</strong>, <strong>Peppered Chicken</strong>, or <strong>Peppered Beef</strong>. Chinese Fried Rice and Asun Rice are served complete (no separate protein selection).</p>
                 </div>
                 <div class="menu-cards-grid" id="menu-rice-grid"></div>
               </div>
@@ -303,7 +307,7 @@
               <div class="tab-panel-inner">
                 <div class="menu-panel-lead">
                   <h3>Traditional Nigerian Soups &amp; Swallows</h3>
-                  <p>Pair any one of our six rich homemade soups with your favorite freshly turned swallow.</p>
+                  <p>Pair any one of our six rich homemade soups with your favorite freshly turned swallow and your choice of <strong>Peppered Goat Meat</strong>, <strong>Peppered Chicken</strong>, or <strong>Peppered Beef</strong>.</p>
                 </div>
                 <div class="soup-swallow-layout">
                   <div>
@@ -318,7 +322,18 @@
               </div>
             </div>
 
-            <!-- Panel 3: Mocktails -->
+            <!-- Panel 3: Peppered Proteins -->
+            <div role="tabpanel" id="panel-proteins" aria-labelledby="tab-proteins" hidden="until-found">
+              <div class="tab-panel-inner">
+                <div class="menu-panel-lead">
+                  <h3>Signature Peppered Proteins</h3>
+                  <p>Select your preferred peppered protein to accompany <strong>Smokey Jollof Rice</strong>, <strong>Native Rice</strong>, or any <strong>Soup &amp; Swallow</strong>. <em>Excluded from Chinese Fried Rice &amp; Asun Rice.</em></p>
+                </div>
+                <div class="menu-cards-grid menu-cards-3" id="menu-proteins-grid"></div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Mocktails -->
             <div role="tabpanel" id="panel-mocktails" aria-labelledby="tab-mocktails" hidden="until-found">
               <div class="tab-panel-inner">
                 <div class="menu-panel-lead">
@@ -365,7 +380,7 @@
               </div>
               <div class="venue-meta-item">
                 <dt>Confirmation Deadline</dt>
-                <dd>15 December 2026</dd>
+                <dd>Sunday, 20th December 2026</dd>
               </div>
               <div class="venue-meta-item">
                 <dt>RSVP Concierge</dt>
@@ -524,7 +539,7 @@
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>RSVP Concierge</p>
               <h3>Confirm with <em>Oluwakemi</em></h3>
               <p>
-                Please lock in your attendance and personal meal pairing before <strong>15 December 2026</strong> so the kitchen at Chickenandmore prepares your exact plate.
+                Please lock in your attendance and personal meal pairing by <strong>Sunday, 20th December 2026</strong> so the kitchen at Chickenandmore prepares your exact plate.
               </p>
               <div class="concierge-contact">
                 <span>Direct Line &amp; WhatsApp</span>
@@ -566,7 +581,7 @@
             <ul>
               <li>Select your name from the official guest list.</li>
               <li>Pick <strong>either</strong> a Rice dish <em>or</em> a Soup + Swallow.</li>
-              <li>For <strong>Smokey Jollof</strong> or <strong>Native Rice</strong>, choose Peppered Goat Meat, Beef, or Chicken.</li>
+              <li>Choose <strong>Peppered Goat Meat</strong>, <strong>Peppered Chicken</strong>, or <strong>Peppered Beef</strong> for Smokey Jollof, Native Rice, and Soups &amp; Swallows <em>(excluded from Chinese Fried Rice &amp; Asun Rice)</em>.</li>
               <li>Add your favorite <strong>Chilled Mocktail</strong> to complete your RSVP.</li>
             </ul>
           </div>
@@ -653,18 +668,9 @@
                     <span role="img" aria-label="Error">⚠</span> Please select one rice dish.
                   </div>
                 </fieldset>
-
-                <!-- Conditional Protein Selector (Smokey Jollof & Native Rice) -->
-                <fieldset class="form-fieldset protein-fieldset" id="protein-fieldset" hidden>
-                  <legend>Choose Your Protein Pairing <span aria-hidden="true">*</span></legend>
-                  <p class="field-hint">Required for Smokey Jollof Rice and Native Rice.</p>
-                  <div class="choice-grid choice-grid-3" id="rsvp-protein-options">
-                    <!-- Hydrated radios -->
-                  </div>
-                  <div id="rsvp-protein-error" class="error-msg" hidden>
-                    <span role="img" aria-label="Error">⚠</span> Please choose Peppered Goat Meat, Beef, or Chicken.
-                  </div>
-                </fieldset>
+                <p class="protein-excluded-note" id="protein-excluded-note" hidden>
+                  Chinese Fried Rice and Asun Rice are served complete — separate peppered protein selection is excluded for these dishes.
+                </p>
               </div>
 
               <!-- Soup & Swallow Branch -->
@@ -695,6 +701,18 @@
                   </div>
                 </fieldset>
               </div>
+
+              <!-- Peppered Protein Selector (Smokey Jollof, Native Rice, and Soups & Swallows; excluded from Chinese Fried Rice & Asun Rice) -->
+              <fieldset class="form-fieldset protein-fieldset" id="protein-fieldset" hidden>
+                <legend>Choose Your Peppered Protein <span aria-hidden="true">*</span></legend>
+                <p class="field-hint">Included with Smokey Jollof Rice, Native Rice, and Traditional Soups &amp; Swallows (excluded from Chinese Fried Rice &amp; Asun Rice).</p>
+                <div class="choice-grid choice-grid-3" id="rsvp-protein-options">
+                  <!-- Hydrated radios -->
+                </div>
+                <div id="rsvp-protein-error" class="error-msg" hidden>
+                  <span role="img" aria-label="Error">⚠</span> Please choose Peppered Goat Meat, Peppered Chicken, or Peppered Beef.
+                </div>
+              </fieldset>
 
               <!-- Mocktail Selection -->
               <fieldset class="form-fieldset">
@@ -888,7 +906,7 @@
             </a>
           </span>
         </div>
-        <p>Confirmation Deadline: <strong>15 December 2026</strong></p>
+        <p>Confirmation Deadline: <strong>Sunday, 20th December 2026</strong></p>
       </div>
     </div>
   </footer>
