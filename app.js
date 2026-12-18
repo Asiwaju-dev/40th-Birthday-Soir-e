@@ -402,16 +402,15 @@ function renderMenus() {
         const form = document.getElementById("rsvp-form");
         const currentTrack = form ? getSelectedRadio(form, "meal_track") || "rice" : "rice";
         const currentRice = form ? getSelectedRadio(form, "rice_dish") : "";
-        // Never attach protein to Chinese Fried Rice or Asun Rice
-        if (currentTrack === "rice" && currentRice && !riceNeedsProtein(currentRice)) {
-          prepopulateMenuSelection({ mealTrack: "rice", riceDish: "Smokey Jollof Rice", protein: protein.name });
-          showToast(`${protein.name} selected with Smokey Jollof (switch to Native Rice or Soup & Swallow if preferred).`);
-        } else if (currentTrack === "rice" && !currentRice) {
-          prepopulateMenuSelection({ mealTrack: "rice", riceDish: "Smokey Jollof Rice", protein: protein.name });
-          showToast(`${protein.name} selected — pair with Smokey Jollof, Native Rice, or any Soup & Swallow!`);
-        } else {
+        // Proteins are selectable only for Smokey Jollof Rice & Native Rice
+        if (currentTrack === "rice" && riceNeedsProtein(currentRice)) {
           prepopulateMenuSelection({ protein: protein.name });
-          showToast(`${protein.name} added to your plate!`);
+          showToast(`${protein.name} paired with ${currentRice}!`);
+        } else {
+          prepopulateMenuSelection({ mealTrack: "rice", riceDish: "Smokey Jollof Rice", protein: protein.name });
+          showToast(
+            `${protein.name} selected with Smokey Jollof (switch to Native Rice if preferred; all soups come with Goat Meat).`
+          );
         }
         scrollToRSVP();
       });
@@ -491,9 +490,7 @@ function formatOrderCombo(entry) {
     parts.push(entry.riceDish);
     if (riceNeedsProtein(entry.riceDish) && entry.protein) parts.push(entry.protein);
   } else if (entry.mealTrack === "swallow" && entry.soup && entry.swallow) {
-    parts.push(entry.soup);
-    parts.push(entry.swallow);
-    if (entry.protein) parts.push(entry.protein);
+    parts.push(`${entry.soup} + ${entry.swallow} (with Goat Meat)`);
   }
   if (entry.mocktail) parts.push(entry.mocktail);
   return parts.join(" + ");
@@ -759,8 +756,9 @@ function riceNeedsProtein(riceName) {
 }
 
 function selectionNeedsProtein(mealTrack, riceDish) {
-  if (mealTrack === "swallow") return true;
-  return riceNeedsProtein(riceDish);
+  // Only Smokey Jollof Rice & Native Rice have selectable peppered proteins.
+  // All soups automatically come with Goat Meat; Chinese Fried Rice & Asun Rice are excluded.
+  return mealTrack === "rice" && riceNeedsProtein(riceDish);
 }
 
 function syncRSVPVisibilityAndPreview() {
@@ -815,7 +813,7 @@ function syncRSVPVisibilityAndPreview() {
     } else {
       parts.push(soup || "[Choose Soup]");
       parts.push(swallow || "[Choose Swallow]");
-      parts.push(protein || "[Choose Peppered Protein]");
+      parts.push("Goat Meat (Included)");
     }
 
     parts.push(mocktail || "[Choose Mocktail]");
@@ -948,7 +946,10 @@ function initRSVPForm() {
   });
 
   form.addEventListener("change", (e) => {
-    if (e.target.name === "rice_dish" && !riceNeedsProtein(e.target.value)) {
+    if (
+      (e.target.name === "rice_dish" && !riceNeedsProtein(e.target.value)) ||
+      (e.target.name === "meal_track" && e.target.value === "swallow")
+    ) {
       setSelectedRadio(form, "protein", "");
     }
     clearFieldsetErrors();
@@ -1356,9 +1357,7 @@ function buildKitchenReportData() {
           ? eligibleProtein
             ? `${entry.riceDish} (${eligibleProtein})`
             : entry.riceDish
-          : eligibleProtein
-            ? `${entry.soup} + ${entry.swallow} (${eligibleProtein})`
-            : `${entry.soup} + ${entry.swallow}`;
+          : `${entry.soup} + ${entry.swallow} (with Goat Meat)`;
 
       if (mainKey) mainsTally.set(mainKey, (mainsTally.get(mainKey) || 0) + 1);
       if (eligibleProtein) {
@@ -1450,9 +1449,9 @@ function renderKitchenSummary() {
       "No guests have confirmed their main dish yet."
     ),
     makeBlock(
-      "Peppered Proteins Tally",
+      "Peppered Proteins Tally (Rice Orders)",
       [...report.proteinTally.entries()].map(([k, v]) => [k, `× ${v}`]),
-      "No separate proteins ordered yet (excluded from Chinese Fried Rice & Asun Rice)."
+      "No separate proteins ordered yet (all soups include Goat Meat; Chinese & Asun Rice excluded)."
     ),
     makeBlock(
       "Mocktail Bar Tally",

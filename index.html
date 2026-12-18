@@ -250,7 +250,7 @@
           </p>
           <h2 id="menus-heading" class="section-title">Dinner, Proteins &amp; <em>Mocktails</em></h2>
           <p class="section-intro">
-            To confirm your availability, choose either a <strong>Rice dish</strong> or a <strong>Soup &amp; Swallow</strong>, pick your <strong>Peppered Protein</strong> (included with Smokey Jollof, Native Rice, and Soups &amp; Swallows — excluded from Chinese Fried Rice &amp; Asun Rice), and pair with one <strong>Chilled Mocktail</strong>.
+            To confirm your availability, choose either a <strong>Rice dish</strong> or a <strong>Soup &amp; Swallow</strong>, paired with one <strong>Chilled Mocktail</strong>. Choose your <strong>Peppered Protein</strong> for Smokey Jollof or Native Rice (excluded from Chinese Fried Rice &amp; Asun Rice; all soups automatically come with <strong>Goat Meat</strong>).
           </p>
         </div>
 
@@ -307,8 +307,11 @@
               <div class="tab-panel-inner">
                 <div class="menu-panel-lead">
                   <h3>Traditional Nigerian Soups &amp; Swallows</h3>
-                  <p>Pair any one of our six rich homemade soups with your favorite freshly turned swallow and your choice of <strong>Peppered Goat Meat</strong>, <strong>Peppered Chicken</strong>, or <strong>Peppered Beef</strong>.</p>
+                  <p>Pair any one of our six rich homemade soups with your favorite freshly turned swallow.</p>
                 </div>
+                <p class="soup-protein-notice" role="note">
+                  <strong>Included Protein Notice:</strong> All traditional soups are served with <strong>Goat Meat</strong> as the protein—no separate protein selection is needed when choosing Soup &amp; Swallow.
+                </p>
                 <div class="soup-swallow-layout">
                   <div>
                     <h4 class="menu-subhead">Choose One Soup</h4>
@@ -327,7 +330,7 @@
               <div class="tab-panel-inner">
                 <div class="menu-panel-lead">
                   <h3>Signature Peppered Proteins</h3>
-                  <p>Select your preferred peppered protein to accompany <strong>Smokey Jollof Rice</strong>, <strong>Native Rice</strong>, or any <strong>Soup &amp; Swallow</strong>. <em>Excluded from Chinese Fried Rice &amp; Asun Rice.</em></p>
+                  <p>Select your preferred peppered protein to accompany <strong>Smokey Jollof Rice</strong> or <strong>Native Rice</strong>. <em>All traditional soups already come with Goat Meat; Chinese Fried Rice &amp; Asun Rice are excluded from separate protein selection.</em></p>
                 </div>
                 <div class="menu-cards-grid menu-cards-3" id="menu-proteins-grid"></div>
               </div>
@@ -581,7 +584,8 @@
             <ul>
               <li>Select your name from the official guest list.</li>
               <li>Pick <strong>either</strong> a Rice dish <em>or</em> a Soup + Swallow.</li>
-              <li>Choose <strong>Peppered Goat Meat</strong>, <strong>Peppered Chicken</strong>, or <strong>Peppered Beef</strong> for Smokey Jollof, Native Rice, and Soups &amp; Swallows <em>(excluded from Chinese Fried Rice &amp; Asun Rice)</em>.</li>
+              <li>For <strong>Smokey Jollof</strong> or <strong>Native Rice</strong>, choose <strong>Peppered Goat Meat</strong>, <strong>Peppered Chicken</strong>, or <strong>Peppered Beef</strong> <em>(excluded from Chinese Fried Rice &amp; Asun Rice)</em>.</li>
+              <li>All <strong>Soups &amp; Swallows</strong> automatically come with <strong>Goat Meat</strong> as the protein.</li>
               <li>Add your favorite <strong>Chilled Mocktail</strong> to complete your RSVP.</li>
             </ul>
           </div>
@@ -651,7 +655,7 @@
                     <input type="radio" id="track-swallow" name="meal_track" value="swallow">
                     <label for="track-swallow">
                       <strong>Traditional Soup &amp; Swallow</strong>
-                      <span>Choose 1 Soup + 1 Swallow</span>
+                      <span>1 Soup (with Goat Meat) + 1 Swallow</span>
                     </label>
                   </div>
                 </div>
@@ -700,12 +704,16 @@
                     <span role="img" aria-label="Error">⚠</span> Please choose Semo, Pounded Yam, or Plantain Flour.
                   </div>
                 </fieldset>
+
+                <p class="soup-protein-notice" role="note">
+                  <strong>Protein Included:</strong> All soups come with <strong>Goat Meat</strong> as the protein, so separate protein selection is not available for Soup &amp; Swallow.
+                </p>
               </div>
 
-              <!-- Peppered Protein Selector (Smokey Jollof, Native Rice, and Soups & Swallows; excluded from Chinese Fried Rice & Asun Rice) -->
+              <!-- Peppered Protein Selector (Smokey Jollof & Native Rice only; excluded from Chinese Fried Rice, Asun Rice & Soups) -->
               <fieldset class="form-fieldset protein-fieldset" id="protein-fieldset" hidden>
                 <legend>Choose Your Peppered Protein <span aria-hidden="true">*</span></legend>
-                <p class="field-hint">Included with Smokey Jollof Rice, Native Rice, and Traditional Soups &amp; Swallows (excluded from Chinese Fried Rice &amp; Asun Rice).</p>
+                <p class="field-hint">Available for Smokey Jollof Rice and Native Rice (excluded from Chinese Fried Rice &amp; Asun Rice; all soups automatically come with Goat Meat).</p>
                 <div class="choice-grid choice-grid-3" id="rsvp-protein-options">
                   <!-- Hydrated radios -->
                 </div>

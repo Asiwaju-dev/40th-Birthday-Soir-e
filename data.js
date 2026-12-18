@@ -263,10 +263,10 @@ export const EVENT_CONFIG = {
         mocktail: "Chapman",
       },
       {
-        label: "Banga + Semo + Peppered Beef + Virgin Mojito",
+        label: "Banga + Semo (with Goat Meat) + Virgin Mojito",
         mealTrack: "swallow",
         riceDish: "",
-        protein: "Peppered Beef",
+        protein: "",
         soup: "Banga",
         swallow: "Semo",
         mocktail: "Virgin Mojito",

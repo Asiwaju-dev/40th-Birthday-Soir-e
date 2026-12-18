@@ -1898,6 +1898,21 @@ textarea {
   color: var(--ink-secondary);
 }
 
+.soup-protein-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #fbf5e8 0%, #f4ead6 100%);
+  border: 1px solid var(--border-gold);
+  border-inline-start: 3.5px solid var(--gold-deep);
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.soup-protein-notice strong {
+  color: var(--gold-deep);
+}
+
 .live-order-preview {
   margin-block: 0.5rem 1.5rem;
   padding: 1rem 1.2rem;
